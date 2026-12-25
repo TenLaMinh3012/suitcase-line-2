@@ -1,19 +1,33 @@
-"""One line from the suitcase after the trip."""
+"""The suitcase reports back after the trip."""
 
 import os
 
-TEXT = (
-    "I carried your souvenirs, your wet swimsuit, and one shoe you swear "
-    "was not yours. Open me slowly. I have seen some things."
-)
+# Souvenirs, wet swimsuit, one unexplained shoe.
+CARGO = "I carried your souvenirs, your wet swimsuit,"
+SHOE = "and one shoe you swear was not yours."
+WARNING = "Open me slowly. I have seen some things."
+LIMIT = 200
 
 
-def main() -> None:
-    assert 1 <= len(TEXT) <= 200, len(TEXT)
+def build_line() -> str:
+    beats = [CARGO, SHOE, WARNING]
+    return " ".join(beats).strip()
+
+
+def check(line: str) -> None:
+    assert line, "line must not be empty"
+    assert len(line) <= LIMIT, len(line)
+    assert "\n" not in line
+
+
+def emit(line: str) -> None:
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(TEXT)
+    target = os.path.join("/output", "entry.txt")
+    with open(target, "w", encoding="utf-8") as handle:
+        handle.write(line)
 
 
 if __name__ == "__main__":
-    main()
+    line = build_line()
+    check(line)
+    emit(line)
